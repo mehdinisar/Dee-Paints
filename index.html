@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InkedByDee Painting | Custom Murals in Dallas, TX</title>
+<meta name="description" content="Custom hand-painted murals for Dallas–Fort Worth businesses, storefronts and homes. Storefront murals, interior feature walls, signage and live painting by Dee. Free quotes.">
+<meta name="theme-color" content="#050507">
+<!-- TODO: replace with the live domain once the site is published -->
+<link rel="canonical" href="https://www.example.com/">
+
+<!-- Open Graph / social preview -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="InkedByDee Painting">
+<meta property="og:title" content="InkedByDee Painting | Custom Murals in Dallas, TX">
+<meta property="og:description" content="Walls that stop traffic. Custom murals for DFW businesses, storefronts and homes, hand-painted by Dee.">
+<meta property="og:url" content="https://www.example.com/"><!-- TODO: live URL -->
+<meta property="og:image" content="https://www.example.com/og-image.jpg"><!-- TODO: absolute URL to a 1200x630 image -->
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Fonts: the only external dependency -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Kaushan+Script&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- LocalBusiness schema. Every "TODO" value must be replaced before launch. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HousePainter",
+  "name": "InkedByDee Painting",
+  "description": "Custom murals and painting for businesses and homes in Dallas–Fort Worth, Texas.",
+  "url": "TODO: https://www.your-domain.com/",
+  "image": "TODO: https://www.your-domain.com/og-image.jpg",
+  "logo": "TODO: https://www.your-domain.com/logo.png",
+  "telephone": "TODO: +1-XXX-XXX-XXXX",
+  "email": "TODO: booking@your-domain.com",
+  "priceRange": "TODO: $$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "TODO: street address (or remove if service-area only)",
+    "addressLocality": "TODO: city",
+    "addressRegion": "TX",
+    "postalCode": "TODO: ZIP",
+    "addressCountry": "US"
+  },
+  "areaServed": [
+    { "@type": "City", "name": "Dallas" },
+    { "@type": "City", "name": "Fort Worth" },
+    { "@type": "AdministrativeArea", "name": "Dallas–Fort Worth Metroplex" }
+  ],
+  "sameAs": [
+    "https://www.facebook.com/bryceecj",
+    "TODO: https://www.instagram.com/your-handle",
+    "TODO: https://www.tiktok.com/@your-handle"
+  ]
+}
+</script>
+
+<style>
+/* ==========================================================================
+   0. DESIGN TOKENS
+   Built with the design-md-systems workflow. Base system: "lamborghini"
+   (cathedral-of-darkness, towering uppercase display, one sacred accent).
+   Brand overrides from the client's cover art: electric paint blue replaces
+   gold, chrome gradient lettering, pill CTAs. Change everything from here.
+   ========================================================================== */
+:root {
+  /* Colors: surfaces */
+  --bg: #050507;
+  --surface: #0E0F13;
+  --surface-2: #16181F;
+  --line: rgba(169, 174, 184, 0.14);      /* hairline borders */
+  --line-strong: rgba(169, 174, 184, 0.28);
+
+  /* Colors: brand voltage (the only accent) */
+  --blue: #1F6BFF;          /* buttons, strokes, drips */
+  --blue-glow: #3D8BFF;     /* blue TEXT on dark (passes AA; --blue alone does not) */
+  --blue-deep: #1556D6;     /* pressed state */
+  --glow: 0 0 0 1px rgba(61,139,255,.35), 0 10px 40px -8px rgba(31,107,255,.55);
+
+  /* Colors: chrome + text */
+  --chrome-light: #F2F3F5;
+  --chrome-mid: #A9AEB8;
+  --chrome-dark: #5C616B;
+  --chrome: linear-gradient(180deg, var(--chrome-light) 0%, var(--chrome-mid) 48%, var(--chrome-light) 62%, #C9CDD4 100%);
+  --text: #E9EAEE;
+  --muted: #8B90A0;
+
+  /* Colors: semantic (form feedback only) */
+  --error: #FF7A7A;
+
+  /* Type */
+  --font-display: "Anton", "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  --font-script: "Kaushan Script", "Brush Script MT", cursive;
+  --font-body: "Manrope", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --fs-hero: clamp(3.6rem, 1.2rem + 9.4vw, 7.5rem);   /* ~58px -> 120px */
+  --fs-h2: clamp(2.6rem, 1.5rem + 4.4vw, 5rem);        /* ~42px -> 80px  */
+  --fs-h3: clamp(1.45rem, 1.2rem + 0.9vw, 1.85rem);
+  --fs-lead: clamp(1.075rem, 1rem + 0.35vw, 1.25rem);
+  --fs-body: 1.0625rem;                                 /* 17px */
+  --fs-small: 0.875rem;
+  --fs-eyebrow: 0.8125rem;
+  --track-display: 0.02em;
+  --track-eyebrow: 0.22em;
+
+  /* Spacing scale (4px base) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+  --section-y: clamp(80px, 6vw + 48px, 144px);
+  --gutter: clamp(20px, 4vw, 48px);
+  --container: 1320px;
+
+  /* Shape: pill for CTAs only, near-sharp for everything else */
+  --r-pill: 999px;
+  --r-sm: 4px;
+  --r-md: 8px;
+
+  /* Motion */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+
+  --header-h: 72px;
+}
+
+/* ==========================================================================
+   1. RESET + BASE
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 8px); -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; }
+ul, ol { list-style: none; padding: 0; }
+body.no-scroll { overflow: hidden; }
+
+/* Film-grain overlay (tiny inline SVG noise, no network request) */
+body::before {
+  content: "";
+  position: fixed; inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: .07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Keyboard focus: always visible, always blue */
+:focus-visible { outline: 2px solid var(--blue-glow); outline-offset: 3px; border-radius: var(--r-sm); }
+
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.skip-link {
+  position: fixed; top: 12px; left: 12px; z-index: 200;
+  background: var(--blue); color: #fff; font-weight: 700;
+  padding: 12px 20px; border-radius: var(--r-pill);
+  transform: translateY(-160%); transition: transform .2s var(--ease);
+}
+.skip-link:focus { transform: none; }
+
+.container { width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }
+.section { padding-block: var(--section-y); position: relative; }
+.section--raised { background: var(--surface); }
+
+/* ==========================================================================
+   2. TYPE COMPONENTS
+   ========================================================================== */
+.display, .h2, .h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: var(--track-display);
+}
+.h2 { font-size: var(--fs-h2); line-height: .98; }
+.h3 { font-size: var(--fs-h3); line-height: 1.1; letter-spacing: .04em; }
+
+/* Chrome lettering: metallic silver gradient text */
+.chrome {
+  background: var(--chrome);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+/* Script accent: max 1–2 words per section */
+.script {
+  font-family: var(--font-script);
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--blue-glow);
+  font-weight: 400;
+}
+.eyebrow {
+  display: inline-flex; align-items: center; gap: var(--s-3); flex-wrap: wrap;
+  font-size: var(--fs-eyebrow); font-weight: 700;
+  letter-spacing: var(--track-eyebrow); text-transform: uppercase;
+  color: var(--chrome-mid);
+  margin-bottom: var(--s-4);
+}
+.eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--blue); }
+.lead { font-size: var(--fs-lead); color: var(--muted); max-width: 60ch; }
+.section-head { margin-bottom: clamp(40px, 5vw, 72px); max-width: 820px; }
+.section-head .lead { margin-top: var(--s-4); }
+
+/* Brush-stroke underline that "paints in" */
+.brush { position: relative; display: inline-block; white-space: nowrap; isolation: isolate; }
+.brush__svg {
+  position: absolute; left: -4%; bottom: -.08em; width: 108%; height: .32em;
+  z-index: -1; overflow: visible;
+}
+.brush__svg path { fill: none; stroke: var(--blue); stroke-linecap: round; }
+.brush__svg .b1 { stroke-width: 18; }
+.brush__svg .b2 { stroke-width: 7; opacity: .55; stroke: var(--blue-glow); }
+.js .brush__svg path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.1s var(--ease) .35s; }
+.js .brush__svg .b2 { transition-delay: .6s; }
+.js .is-painted .brush__svg path { stroke-dashoffset: 0; }
+
+/* ==========================================================================
+   3. BUTTONS
+   ========================================================================== */
+.btn {
+  --pad-x: 28px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 var(--pad-x);
+  border-radius: var(--r-pill);
+  font-weight: 800; font-size: .95rem; letter-spacing: .08em; text-transform: uppercase;
+  text-decoration: none; white-space: nowrap;
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease), background-color .25s, border-color .25s, color .25s;
+  will-change: transform;
+}
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn--primary { background: var(--blue); color: #fff; box-shadow: 0 6px 24px -10px rgba(31,107,255,.8); }
+.btn--primary:hover { box-shadow: var(--glow); transform: scale(1.03); background: #2A74FF; }
+.btn--primary:active { background: var(--blue-deep); transform: scale(.99); }
+.btn--ghost {
+  color: var(--chrome-light);
+  border: 1.5px solid transparent;
+  background: linear-gradient(var(--bg), var(--bg)) padding-box, var(--chrome) border-box;
+  background-color: transparent;
+}
+.btn--ghost:hover { transform: scale(1.03); box-shadow: 0 0 30px -10px rgba(242,243,245,.45); }
+.btn--sm { min-height: 44px; --pad-x: 20px; font-size: .8rem; }
+.btn--lg { min-height: 60px; --pad-x: 36px; font-size: 1rem; }
+.btn--block { width: 100%; white-space: normal; text-align: center; padding-block: 12px; }
+
+/* ==========================================================================
+   4. IMAGE PLACEHOLDERS
+   Every <img> sits inside a .ph box. If the file in  is missing,
+   the image hides itself (onerror) and the labelled blue-gradient box shows.
+   ========================================================================== */
+.ph {
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(120% 80% at 20% 0%, rgba(31,107,255,.28), transparent 60%),
+    radial-gradient(90% 70% at 100% 100%, rgba(61,139,255,.14), transparent 60%),
+    linear-gradient(160deg, var(--surface-2), var(--surface));
+}
+.ph::after {
+  content: attr(data-label);
+  position: absolute; inset: 0;
+  display: grid; place-items: center; text-align: center; padding: 16px;
+  font-size: .78rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--chrome-mid);
+  background-image: repeating-linear-gradient(135deg, transparent 0 14px, rgba(169,174,184,.035) 14px 15px);
+}
+.ph > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+.ph > img[hidden] { display: none; }
+
+/* ==========================================================================
+   5. HEADER + NAV
+   ========================================================================== */
+.site-header {
+  position: fixed; inset: 0 0 auto; z-index: 50;
+  height: var(--header-h);
+  transition: background-color .3s, backdrop-filter .3s, border-color .3s;
+  border-bottom: 1px solid transparent;
+}
+.site-header.is-scrolled {
+  background: rgba(5,5,7,.72);
+  -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
+  border-bottom-color: var(--line);
+}
+.nav { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); }
+.brand { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.brand .ph { width: 148px; height: 50px; background: transparent; }
+.brand .ph::after { font-size: .65rem; border: 1px dashed var(--line-strong); border-radius: var(--r-sm); }
+.brand .ph > img { object-fit: contain; object-position: left center; }
+.brand .ph:has(> img:not([hidden]))::after { content: none; } /* hide the dashed box once the real logo loads */
+.nav__links { display: none; }
+.nav__links a {
+  position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
+  text-decoration: none; font-weight: 600; font-size: .9rem; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--chrome-mid); transition: color .2s;
+}
+.nav__links a::after {
+  content: ""; position: absolute; left: 14px; right: 14px; bottom: 8px; height: 2px;
+  background: var(--blue); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease);
+}
+.nav__links a:hover, .nav__links a[aria-current="true"] { color: var(--chrome-light); }
+.nav__links a:hover::after, .nav__links a[aria-current="true"]::after { transform: scaleX(1); }
+.nav__cta { display: none; }
+
+.burger {
+  width: 48px; height: 48px; display: grid; place-items: center; border-radius: var(--r-sm);
+}
+.burger span, .burger span::before, .burger span::after {
+  display: block; width: 24px; height: 2px; background: var(--chrome-light); border-radius: 2px;
+  transition: transform .3s var(--ease), background-color .2s;
+}
+.burger span { position: relative; }
+.burger span::before, .burger span::after { content: ""; position: absolute; left: 0; }
+.burger span::before { transform: translateY(-8px); }
+.burger span::after { transform: translateY(8px); }
+.burger[aria-expanded="true"] span { background: transparent; }
+.burger[aria-expanded="true"] span::before { transform: rotate(45deg); }
+.burger[aria-expanded="true"] span::after { transform: rotate(-45deg); }
+
+/* Mobile full-screen menu */
+.menu {
+  position: fixed; inset: 0; z-index: 45; /* sits under the header so the burger stays clickable */
+  background: rgba(5,5,7,.97);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: calc(var(--header-h) + 24px) var(--gutter) 40px;
+  opacity: 0; visibility: hidden; transition: opacity .3s var(--ease), visibility .3s;
+}
+.menu.is-open { opacity: 1; visibility: visible; }
+.menu ul { display: grid; gap: 4px; }
+.menu a:not(.btn) {
+  display: block; padding: 8px 0; text-decoration: none;
+  font-family: var(--font-display); font-size: clamp(2.6rem, 12vw, 4rem); line-height: 1.05; text-transform: uppercase;
+  color: var(--chrome-light);
+}
+.menu a:not(.btn):hover { color: var(--blue-glow); }
+.menu .btn { margin-top: var(--s-6); align-self: flex-start; }
+.menu__meta { margin-top: var(--s-6); color: var(--muted); font-size: var(--fs-small); }
+
+@media (min-width: 960px) {
+  .nav__links { display: flex; align-items: center; }
+  .nav__cta { display: inline-flex; }
+  .burger, .menu { display: none; }
+}
+
+/* ==========================================================================
+   6. HERO
+   ========================================================================== */
+.hero {
+  position: relative; min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: flex-end;
+  padding: calc(var(--header-h) + 60px) 0 clamp(48px, 8vh, 96px);
+  isolation: isolate; overflow: hidden;
+}
+.hero__bg { position: absolute; inset: 0; z-index: -2; }
+.hero__bg.ph::after { place-items: start end; padding: calc(var(--header-h) + 140px) var(--gutter); }
+.hero__bg img { transform: scale(1.05); }
+.hero__shade {
+  position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(55% 40% at 12% 70%, rgba(31,107,255,.2), transparent 70%),
+    linear-gradient(180deg, rgba(5,5,7,.65) 0%, rgba(5,5,7,.45) 35%, rgba(5,5,7,.88) 72%, var(--bg) 100%),
+    linear-gradient(90deg, rgba(5,5,7,.75) 0%, rgba(5,5,7,.15) 70%);
+}
+.drips { position: absolute; top: var(--header-h); /* paint hangs off the bottom edge of the nav */ left: 0; width: 100%; height: clamp(120px, 18vw, 230px); z-index: 0; pointer-events: none; }
+.drips path, .drips rect { fill: var(--blue); }
+.drips .drip { transform-box: fill-box; transform-origin: top; }
+.drips .drop { transform-box: fill-box; }
+.js .drips .drip { transform: scaleY(0); animation: drip-grow 3.2s var(--ease) forwards; }
+.js .drips .drop { opacity: 0; animation: drop-fall 5.5s ease-in infinite; }
+@keyframes drip-grow { to { transform: scaleY(1); } }
+@keyframes drop-fall {
+  0%, 55% { opacity: 0; transform: translateY(0) scale(.6); }
+  60% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(160px) scale(1); }
+}
+.splat { position: absolute; pointer-events: none; z-index: -1; fill: var(--blue); }
+.hero .splat { right: -60px; bottom: 18%; width: clamp(180px, 28vw, 420px); opacity: .18; }
+
+.hero__inner { position: relative; }
+.hero__title { font-size: var(--fs-hero); line-height: .92; max-width: 11ch; }
+.hero__title .line { display: block; }
+.hero__title .brush__svg { height: .2em; bottom: -.02em; }
+.hero__sub { margin-top: var(--s-5); max-width: 34ch; font-size: var(--fs-lead); color: var(--text); }
+.hero__sub .script { font-size: 1.25em; line-height: 1; }
+.hero__ctas { margin-top: var(--s-6); display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.trust {
+  margin-top: var(--s-6); display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center;
+  font-size: var(--fs-small); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--chrome-mid);
+}
+.trust li { display: inline-flex; align-items: center; gap: 14px; }
+.trust li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 10px var(--blue-glow); }
+.scroll-cue {
+  position: absolute; right: var(--gutter); bottom: clamp(48px, 8vh, 96px);
+  display: none; writing-mode: vertical-rl; font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: var(--muted);
+  text-decoration: none; padding: 8px;
+}
+@media (min-width: 960px) { .scroll-cue { display: block; } }
+
+/* ==========================================================================
+   7. GALLERY (bento grid + hover caption)
+   ========================================================================== */
+.gallery { display: grid; gap: 12px; grid-template-columns: 1fr; }
+.tile {
+  position: relative; display: block; width: 100%; aspect-ratio: 1 / 1; padding: 0; text-align: left;
+  border-radius: var(--r-md); overflow: hidden;
+  transition: box-shadow .4s var(--ease), transform .4s var(--ease);
+}
+.tile .ph { position: absolute; inset: 0; }
+.tile .ph > img { transition: transform .8s var(--ease); }
+.tile:hover, .tile:focus-visible { box-shadow: var(--glow); }
+.tile:hover .ph > img, .tile:focus-visible .ph > img { transform: scale(1.06); }
+.tile__cap {
+  position: absolute; inset: auto 0 0 0; z-index: 2; padding: 56px 18px 16px;
+  background: linear-gradient(180deg, transparent, rgba(5,5,7,.92));
+  transition: opacity .35s var(--ease), transform .35s var(--ease);
+}
+.tile__cap > span { display: block; }
+.tile__title { font-family: var(--font-display); font-size: 1.35rem; text-transform: uppercase; letter-spacing: .03em; color: var(--chrome-light); line-height: 1.1; }
+.tile__meta { margin-top: 4px; font-size: .8rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--chrome-mid); }
+.tile__meta b { color: var(--blue-glow); font-weight: 700; }
+@media (hover: hover) {
+  .tile__cap { opacity: 0; transform: translateY(10px); }
+  .tile:hover .tile__cap, .tile:focus-visible .tile__cap { opacity: 1; transform: none; }
+}
+.tile--cta {
+  display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s-4);
+  padding: var(--s-6); aspect-ratio: auto; min-height: 260px;
+  background: radial-gradient(90% 80% at 100% 0%, rgba(31,107,255,.35), transparent 60%), var(--surface-2);
+  border: 1px solid var(--line); text-decoration: none;
+}
+.tile--cta .h3 { font-size: clamp(1.8rem, 1.3rem + 1.6vw, 2.6rem); }
+.tile--cta .arrow { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); transition: transform .3s var(--ease); }
+.tile--cta:hover .arrow { transform: translateX(6px) rotate(-45deg); }
+.tile--cta .arrow svg { width: 22px; height: 22px; stroke: #fff; }
+
+@media (min-width: 600px) {
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+  .tile { aspect-ratio: 4 / 5; }
+  .tile--wide, .tile--cta { grid-column: span 2; aspect-ratio: 16 / 10; }
+  .tile--cta { aspect-ratio: auto; }
+}
+@media (min-width: 1000px) {
+  .gallery { grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(150px, 15vw, 230px); grid-auto-flow: dense; gap: 16px; }
+  .tile { aspect-ratio: auto; height: 100%; grid-row: span 2; }
+  .tile--wide { grid-column: span 2; }
+  .tile--cta { grid-column: span 2; grid-row: span 2; }
+}
+
+/* Lightbox */
+.lightbox {
+  width: 100%; max-width: none; height: 100%; max-height: none; padding: 0; border: 0;
+  background: rgba(5,5,7,.96); color: var(--text);
+}
+.lightbox::backdrop { background: rgba(5,5,7,.8); }
+.lightbox[open] { display: grid; grid-template-rows: auto 1fr auto; }
+.lightbox__bar { display: flex; justify-content: space-between; align-items: center; padding: 12px var(--gutter); }
+.lightbox__count { font-size: var(--fs-small); letter-spacing: .2em; color: var(--muted); }
+.lightbox__stage { position: relative; display: grid; place-items: center; padding: 0 var(--gutter); min-height: 0; }
+.lightbox__frame { position: relative; width: min(100%, 1100px); height: 100%; max-height: 74vh; }
+.lightbox__frame .ph { position: absolute; inset: 0; background: transparent; }
+.lightbox__frame .ph.is-empty { background: linear-gradient(160deg, var(--surface-2), var(--surface)); border-radius: var(--r-md); }
+.lightbox__frame .ph:not(.is-empty)::after { content: none; }
+.lightbox__frame .ph > img { object-fit: contain; }
+.lightbox__cap { text-align: center; padding: 16px var(--gutter) 24px; }
+.lightbox__cap .tile__title { font-size: 1.6rem; }
+.icon-btn {
+  width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid var(--line-strong); color: var(--chrome-light); background: rgba(14,15,19,.7);
+  transition: background-color .2s, border-color .2s, box-shadow .2s;
+}
+.icon-btn:hover { border-color: var(--blue-glow); box-shadow: var(--glow); }
+.icon-btn svg { width: 20px; height: 20px; }
+.lightbox__prev, .lightbox__next { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; }
+.lightbox__prev { left: 12px; } .lightbox__next { right: 12px; }
+
+/* ==========================================================================
+   8. SERVICES (bento)
+   ========================================================================== */
+.services { display: grid; gap: 16px; }
+.card {
+  position: relative; padding: clamp(24px, 3vw, 40px); border-radius: var(--r-md);
+  border: 1px solid transparent;
+  background: linear-gradient(var(--surface-2), var(--surface-2)) padding-box, linear-gradient(var(--line), var(--line)) border-box;
+  transition: transform .35s var(--ease), background .35s, box-shadow .35s;
+  overflow: hidden;
+}
+.card:hover {
+  transform: translateY(-6px);
+  background: linear-gradient(var(--surface-2), var(--surface-2)) padding-box, var(--chrome) border-box;
+  box-shadow: 0 24px 60px -30px rgba(31,107,255,.55);
+}
+.card__icon {
+  width: 56px; height: 56px; display: grid; place-items: center; border-radius: var(--r-md);
+  background: rgba(31,107,255,.12); border: 1px solid rgba(61,139,255,.3); margin-bottom: var(--s-6);
+}
+.card__icon svg { width: 28px; height: 28px; stroke: var(--chrome-light); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.card p { margin-top: var(--s-3); color: var(--muted); max-width: 42ch; }
+.card__num { position: absolute; top: 24px; right: 28px; font-family: var(--font-display); font-size: .95rem; letter-spacing: .2em; color: var(--chrome-dark); }
+.card--feature { background: radial-gradient(80% 90% at 100% 0%, rgba(31,107,255,.22), transparent 60%) padding-box, linear-gradient(var(--surface-2), var(--surface-2)) padding-box, linear-gradient(var(--line), var(--line)) border-box; }
+.card--feature:hover { background: radial-gradient(80% 90% at 100% 0%, rgba(31,107,255,.3), transparent 60%) padding-box, linear-gradient(var(--surface-2), var(--surface-2)) padding-box, var(--chrome) border-box; }
+.card--feature .h3 { font-size: clamp(1.8rem, 1.3rem + 1.8vw, 2.75rem); }
+@media (min-width: 720px) { .services { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) {
+  .services { grid-template-columns: repeat(3, 1fr); }
+  .card--feature { grid-column: span 2; display: flex; flex-direction: column; justify-content: flex-end; min-height: 340px; }
+  .card--wide { grid-column: span 2; }
+}
+
+/* ==========================================================================
+   9. PROCESS (timeline)
+   ========================================================================== */
+.steps { position: relative; display: grid; gap: var(--s-7); counter-reset: step; }
+.steps::before {
+  content: ""; position: absolute; left: 34px; top: 20px; bottom: 20px; width: 2px;
+  background: linear-gradient(180deg, var(--blue), rgba(31,107,255,.1));
+}
+.step { position: relative; padding-left: 96px; }
+.step__num {
+  position: absolute; left: 0; top: -14px; width: 70px; text-align: center;
+  font-family: var(--font-display); font-size: 4.5rem; line-height: 1;
+  color: var(--bg); -webkit-text-stroke: 1.5px var(--chrome-mid); paint-order: stroke fill;
+  background: var(--bg);
+}
+.section--raised .step__num { background: var(--surface); color: var(--surface); }
+.step p { margin-top: var(--s-2); color: var(--muted); max-width: 34ch; }
+@media (min-width: 900px) {
+  .steps { grid-template-columns: repeat(4, 1fr); gap: var(--s-6); }
+  .steps::before { left: 0; right: 0; top: 52px; bottom: auto; width: auto; height: 2px; background: linear-gradient(90deg, var(--blue), rgba(31,107,255,.15)); }
+  .step { padding-left: 0; padding-top: 128px; }
+  .step__num { top: 0; width: auto; padding-right: 16px; font-size: 6.5rem; text-align: left; }
+  .step::after { content: ""; position: absolute; left: 0; top: 47px; width: 12px; height: 12px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 16px var(--blue-glow); display: none; }
+}
+
+/* ==========================================================================
+   10. ABOUT
+   ========================================================================== */
+.about { display: grid; gap: clamp(32px, 5vw, 80px); align-items: center; }
+.about__photo { position: relative; }
+.about__photo .ph { aspect-ratio: 4 / 5; border-radius: var(--r-md); }
+.about__photo::before {
+  content: ""; position: absolute; inset: 18px -18px -18px 18px; border-radius: var(--r-md);
+  border: 1.5px solid transparent; background: var(--chrome) border-box;
+  -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: .5;
+}
+.about__copy .h2 .script { font-size: .7em; display: inline-block; transform: rotate(-4deg) translateY(-.1em); margin-left: .1em; }
+.about__copy p { margin-top: var(--s-4); color: var(--muted); max-width: 56ch; }
+.about__copy p.lead { color: var(--text); }
+.todo { color: var(--chrome-light); background: rgba(31,107,255,.14); border: 1px dashed rgba(61,139,255,.5); padding: 0 6px; border-radius: var(--r-sm); }
+.facts { margin-top: var(--s-6); display: flex; flex-wrap: wrap; gap: 10px; }
+.facts li { padding: 10px 16px; border: 1px solid var(--line-strong); border-radius: var(--r-pill); font-size: var(--fs-small); font-weight: 600; color: var(--chrome-light); }
+@media (min-width: 900px) { .about { grid-template-columns: 5fr 6fr; } }
+
+/* ==========================================================================
+   11. TESTIMONIALS (placeholders, never fake)
+   ========================================================================== */
+.reviews { display: grid; gap: 16px; }
+.review {
+  padding: 32px; border-radius: var(--r-md); background: var(--surface-2);
+  border: 1px dashed var(--line-strong); display: flex; flex-direction: column; gap: var(--s-5);
+}
+.review__mark { font-family: var(--font-display); font-size: 4rem; line-height: .6; color: var(--blue); height: 28px; }
+.review blockquote { font-size: 1.1rem; color: var(--chrome-mid); font-style: italic; }
+.review figcaption { margin-top: auto; font-size: var(--fs-small); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.badge { align-self: flex-start; font-size: .7rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--blue-glow); border: 1px solid rgba(61,139,255,.45); padding: 4px 10px; border-radius: var(--r-pill); }
+@media (min-width: 800px) { .reviews { grid-template-columns: repeat(3, 1fr); } }
+
+/* ==========================================================================
+   12. BOOKING FORM (main conversion section)
+   ========================================================================== */
+.book { position: relative; overflow: hidden; background: var(--surface); }
+.book::before {
+  content: ""; position: absolute; inset: -20% -10% auto auto; width: 70vw; height: 70vw; max-width: 900px; max-height: 900px;
+  background: radial-gradient(closest-side, rgba(31,107,255,.22), transparent 70%); pointer-events: none;
+}
+.book .splat { left: -80px; top: 60px; width: 260px; opacity: .12; }
+.book__grid { position: relative; display: grid; gap: clamp(32px, 5vw, 72px); }
+.book__aside .lead { margin-top: var(--s-4); }
+.book__list { margin-top: var(--s-6); display: grid; gap: 14px; }
+.book__list li { display: flex; gap: 12px; align-items: flex-start; color: var(--text); }
+.book__list svg { flex: none; width: 22px; height: 22px; stroke: var(--blue-glow); fill: none; stroke-width: 2.2; margin-top: 2px; }
+.form-card {
+  position: relative; padding: clamp(24px, 4vw, 48px); border-radius: var(--r-md);
+  background: var(--surface-2);
+  border: 1px solid rgba(61,139,255,.35);
+  box-shadow: 0 0 0 1px rgba(31,107,255,.08), 0 40px 120px -40px rgba(31,107,255,.45);
+}
+.form-grid { display: grid; gap: 18px; }
+@media (min-width: 640px) { .form-grid { grid-template-columns: 1fr 1fr; } .span-2 { grid-column: span 2; } }
+@media (min-width: 1000px) { .book__grid { grid-template-columns: 4fr 7fr; align-items: start; } .book__aside { position: sticky; top: calc(var(--header-h) + 32px); } }
+
+/* Floating-label field */
+.field { position: relative; }
+.field__control {
+  width: 100%; min-height: 58px; padding: 24px 16px 8px;
+  background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--r-sm);
+  color: var(--text); font-size: 1rem; line-height: 1.4;
+  transition: border-color .2s, box-shadow .2s;
+  -webkit-appearance: none; appearance: none;
+}
+textarea.field__control { min-height: 140px; resize: vertical; padding-top: 28px; }
+select.field__control {
+  padding-right: 44px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A9AEB8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; background-size: 18px;
+}
+select.field__control option { background: var(--surface-2); color: var(--text); }
+.field__label {
+  position: absolute; left: 17px; top: 18px; pointer-events: none;
+  color: var(--muted); font-size: 1rem; transform-origin: left top;
+  transition: transform .2s var(--ease), color .2s;
+}
+.field__label .opt { font-size: .85em; color: var(--chrome-dark); }
+.field__control:focus { outline: none; border-color: var(--blue-glow); box-shadow: 0 0 0 3px rgba(31,107,255,.3); }
+.field__control:focus + .field__label,
+.field__control:not(:placeholder-shown) + .field__label,
+select.field__control + .field__label { transform: translateY(-11px) scale(.78); color: var(--chrome-mid); font-weight: 600; }
+.field__control:focus + .field__label { color: var(--blue-glow); }
+.field__control::placeholder { color: transparent; }
+.field.has-error .field__control { border-color: var(--error); }
+.field__error { display: none; margin-top: 6px; font-size: var(--fs-small); color: var(--error); font-weight: 600; }
+.field.has-error .field__error { display: flex; gap: 6px; align-items: center; }
+.field__hint { margin-top: 6px; font-size: .8rem; color: var(--muted); }
+
+/* File upload */
+.upload {
+  display: flex; align-items: center; gap: 16px; min-height: 72px; padding: 14px 16px; cursor: pointer;
+  border: 1.5px dashed var(--line-strong); border-radius: var(--r-sm); background: var(--bg);
+  transition: border-color .2s, background-color .2s;
+}
+.upload:hover, .upload.is-drag { border-color: var(--blue-glow); background: rgba(31,107,255,.06); }
+.upload input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.upload input:focus-visible + .upload__icon { outline: 2px solid var(--blue-glow); outline-offset: 3px; }
+.upload__icon { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: rgba(31,107,255,.15); }
+.upload__icon svg { width: 22px; height: 22px; stroke: var(--blue-glow); fill: none; stroke-width: 2; }
+.upload__text { font-size: .95rem; color: var(--text); }
+.upload__text small { display: block; color: var(--muted); font-size: .8rem; }
+
+.form-foot { margin-top: var(--s-5); display: grid; gap: var(--s-3); }
+.form-note { font-size: .8rem; color: var(--muted); text-align: center; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.btn.is-loading { pointer-events: none; opacity: .8; }
+.btn.is-loading .btn__label::after { content: "…"; }
+
+.success { text-align: center; padding: clamp(24px, 6vw, 64px) 8px; }
+.success[hidden] { display: none; }
+.success__icon { width: 84px; height: 84px; margin: 0 auto var(--s-5); border-radius: 50%; display: grid; place-items: center; background: var(--blue); box-shadow: var(--glow); }
+.success__icon svg { width: 40px; height: 40px; stroke: #fff; fill: none; stroke-width: 2.6; }
+.success p { margin: var(--s-4) auto 0; color: var(--muted); max-width: 44ch; }
+.success:focus { outline: none; }
+
+/* ==========================================================================
+   13. FINAL CTA BAND
+   ========================================================================== */
+.cta-band { position: relative; text-align: center; overflow: hidden; padding-block: clamp(96px, 12vw, 180px); }
+.cta-band::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 900px; height: 500px; transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(31,107,255,.28), transparent 75%); pointer-events: none;
+}
+.cta-band .h2 { position: relative; font-size: clamp(2.8rem, 1.4rem + 6vw, 6.5rem); max-width: 14ch; margin-inline: auto; }
+.cta-band p { position: relative; margin: var(--s-5) auto var(--s-6); color: var(--muted); }
+.cta-band .btn { position: relative; }
+
+/* ==========================================================================
+   14. FOOTER
+   ========================================================================== */
+.footer { background: var(--surface); border-top: 1px solid var(--line); padding-block: 64px 32px; }
+.footer__top { display: grid; gap: 40px; }
+.footer .brand .ph { width: 180px; height: 62px; }
+.footer__tag { margin-top: 12px; color: var(--muted); max-width: 32ch; font-size: var(--fs-small); }
+.footer h2 { font-size: .78rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--chrome-mid); margin-bottom: 12px; }
+.footer__nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--text); }
+.footer__nav a:hover { color: var(--blue-glow); }
+.socials { display: flex; gap: 10px; }
+.socials a { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-strong); color: var(--chrome-light); transition: border-color .2s, box-shadow .2s, color .2s; }
+.socials a:hover { border-color: var(--blue-glow); color: #fff; box-shadow: var(--glow); }
+.socials svg { width: 20px; height: 20px; fill: currentColor; }
+.footer__area { margin-top: 14px; color: var(--muted); font-size: var(--fs-small); }
+.footer__bottom { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: .8rem; }
+@media (min-width: 800px) { .footer__top { grid-template-columns: 2fr 1fr 1fr; } .footer__nav ul { columns: 2; column-gap: 24px; } }
+
+/* ==========================================================================
+   15. FLOATING MOBILE "BOOK" BUTTON + CURSOR
+   ========================================================================== */
+.fab {
+  position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 40;
+  box-shadow: 0 12px 30px -8px rgba(31,107,255,.7);
+  transition: transform .35s var(--ease), opacity .35s;
+}
+.fab.is-hidden { transform: translateY(140%); opacity: 0; pointer-events: none; }
+@media (min-width: 960px) { .fab { display: none; } }
+
+.cursor, .cursor-ring { display: none; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .has-cursor .cursor, .has-cursor .cursor-ring { display: block; position: fixed; left: 0; top: 0; pointer-events: none; z-index: 120; border-radius: 50%; }
+  .cursor { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--blue-glow); }
+  .cursor-ring { width: 36px; height: 36px; margin: -18px 0 0 -18px; border: 1.5px solid rgba(61,139,255,.6); transition: width .25s var(--ease), height .25s var(--ease), margin .25s var(--ease), background-color .25s; }
+  .cursor-ring.is-hover { width: 60px; height: 60px; margin: -30px 0 0 -30px; background: rgba(31,107,255,.12); }
+}
+
+/* ==========================================================================
+   16. SCROLL REVEAL
+   ========================================================================== */
+.js [data-reveal] { opacity: 0; transform: translateY(20px); transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+.js [data-reveal].is-visible { opacity: 1; transform: none; }
+
+/* ==========================================================================
+   17. REDUCED MOTION: everything non-essential off
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; transition-delay: 0s !important; }
+  .js [data-reveal] { opacity: 1; transform: none; }
+  .js .drips .drip { transform: none; animation: none; }
+  .js .drips .drop { display: none; }
+  .js .brush__svg path { stroke-dashoffset: 0; }
+  .card:hover, .btn:hover { transform: none; }
+  .tile:hover .ph > img { transform: none; }
+}
+</style>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ===================== HEADER ===================== -->
+<header class="site-header" id="top">
+  <div class="container nav">
+    <a class="brand" href="#top" aria-label="InkedByDee Painting, back to top">
+      <!-- PLACEHOLDER: logo.png (transparent PNG, wide crop of the wordmark works best) -->
+      <span class="ph" data-label="Logo"><img src="logo.png" alt="InkedByDee Painting" width="400" height="174" onerror="this.hidden=true"></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav__links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#book">Book</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--primary btn--sm nav__cta" href="#book">Book a Mural</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span></button>
+  </div>
+</header>
+
+<!-- Mobile full-screen menu -->
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
+  <nav aria-label="Mobile">
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#book">Book</a></li>
+    </ul>
+  </nav>
+  <a class="btn btn--primary btn--lg" href="#book">Book a Mural</a>
+  <p class="menu__meta">Serving Dallas–Fort Worth, TX · Free quotes</p>
+</div>
+
+<main id="main">
+
+<!-- ===================== 1. HERO ===================== -->
+<section class="hero" aria-labelledby="hero-title">
+  <!-- PLACEHOLDER: hero background uses mural-6.jpg (swap for his strongest high-res wide shot, 2000px+) -->
+  <div class="hero__bg ph" data-label="Hero mural photo">
+    <img src="mural-6.jpg" alt="" fetchpriority="high" decoding="async" onerror="this.hidden=true">
+  </div>
+  <div class="hero__shade"></div>
+
+  <!-- Animated paint drips from the top edge -->
+  <svg class="drips" viewBox="0 0 1440 230" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">
+    <rect x="0" y="0" width="1440" height="6"/>
+    <path class="drip" style="animation-delay:.1s"  d="M1418 0h12v60a6 6 0 0 1-12 0z"/>
+    <path class="drip" style="animation-delay:.5s"  d="M262 0h10v48a5 5 0 0 1-10 0z"/>
+    <path class="drip" style="animation-delay:.25s" d="M410 0h22v150a11 11 0 0 1-22 0z"/>
+    <path class="drip" style="animation-delay:.8s"  d="M598 0h9v62a4.5 4.5 0 0 1-9 0z"/>
+    <path class="drip" style="animation-delay:.35s" d="M760 0h14v104a7 7 0 0 1-14 0z"/>
+    <path class="drip" style="animation-delay:1s"   d="M905 0h8v40a4 4 0 0 1-8 0z"/>
+    <path class="drip" style="animation-delay:.15s" d="M1046 0h18v128a9 9 0 0 1-18 0z"/>
+    <path class="drip" style="animation-delay:.65s" d="M1212 0h11v70a5.5 5.5 0 0 1-11 0z"/>
+    <path class="drip" style="animation-delay:.45s" d="M1348 0h15v112a7.5 7.5 0 0 1-15 0z"/>
+    <circle class="drop" style="animation-delay:3.4s" cx="421" cy="168" r="7" fill="#1F6BFF"/>
+    <circle class="drop" style="animation-delay:4.6s" cx="1055" cy="144" r="6" fill="#1F6BFF"/>
+    <circle class="drop" style="animation-delay:5.4s" cx="126" cy="108" r="5" fill="#1F6BFF"/>
+  </svg>
+
+  <!-- Paint splatter accent -->
+  <svg class="splat" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+    <path d="M100 38c14 0 18 18 30 20s26-10 32 2-10 20-6 32 22 16 16 30-22 6-30 14-4 28-20 30-16-18-28-20-24 12-34 2 6-22-2-32-26-12-22-26 22-10 26-22-6-28 8-32 16 2 30 2z"/>
+    <circle cx="176" cy="34" r="7"/><circle cx="30" cy="40" r="5"/><circle cx="186" cy="150" r="4"/><circle cx="22" cy="168" r="8"/><circle cx="150" cy="186" r="5"/><circle cx="60" cy="12" r="3"/>
+  </svg>
+
+  <div class="container hero__inner">
+    <p class="eyebrow" data-reveal>Custom murals · Dallas–Fort Worth</p>
+    <h1 class="display hero__title" id="hero-title" data-reveal style="--i:1">
+      <span class="line chrome">Walls that</span>
+      <span class="line"><span class="brush"><span class="chrome">stop</span><svg class="brush__svg" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path class="b1" pathLength="1" d="M6 15 C 70 6, 150 20, 294 9"/><path class="b2" pathLength="1" d="M20 20 C 100 14, 180 22, 280 15"/></svg></span> <span class="chrome">traffic.</span></span>
+    </h1>
+    <p class="hero__sub" data-reveal style="--i:2">Custom murals for Dallas businesses, storefronts, and homes, hand-painted <span class="script">by Dee.</span></p>
+    <div class="hero__ctas" data-reveal style="--i:3">
+      <a class="btn btn--primary btn--lg js-magnetic" href="#book">Book a Mural
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn--ghost btn--lg" href="#work">See the Work</a>
+    </div>
+    <ul class="trust" data-reveal style="--i:4" aria-label="At a glance">
+      <li>Dallas–Fort Worth</li>
+      <li>Commercial &amp; Residential</li>
+      <li>Free Quotes</li>
+    </ul>
+  </div>
+  <a class="scroll-cue" href="#work">Scroll</a>
+</section>
+
+<!-- ===================== 2. FEATURED WORK ===================== -->
+<section class="section" id="work" aria-labelledby="work-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow" data-reveal>Featured work</p>
+      <h2 class="h2 chrome" id="work-title" data-reveal style="--i:1">Painted by hand.<br>Built to be noticed.</h2>
+      <p class="lead" data-reveal style="--i:2">Storefronts, studios, kitchens and hallways across DFW. Tap any wall to see it up close.</p>
+    </header>
+
+    <!-- PLACEHOLDERS: mural-1.jpg … mural-8.jpg
+         Edit data-title / data-location / data-type and the alt text for each photo. -->
+    <div class="gallery" data-reveal-group>
+      <button class="tile tile--wide" type="button" data-reveal data-title="Streetwear Boutique Wall" data-location="DFW" data-type="Commercial">
+        <span class="ph" data-label="Mural photo 1"><img src="mural-1.jpg" alt="Full-wall mural in red, grey and white behind a streetwear shop's sales floor" loading="lazy" decoding="async" onerror="this.hidden=true"></span>
+        <span class="tile__cap"><span class="tile__title">Streetwear Boutique Wall</span><span class="tile__meta">DFW · <b>Commercial</b></span></span>
+      </button>
+      <button class="tile" type="button" data-reveal data-title="Neon Pop-Art Kitchen" data-location="DFW" data-type="Residential">
+        <span class="ph" data-label="Mural photo 2"><img src="mural-2.jpg" alt="Kitchen with pop-art characters and smiling flowers painted across the walls and cabinets, lit in blue and purple" loading="lazy" decoding="async" onerror="this.hidden=true"></span>
+        <span class="tile__cap"><span class="tile__title">Neon Pop-Art Kitchen</span><span class="tile__meta">DFW · <b>Residential</b></span></span>
+      </button>
+      <button class="tile" type="button" data-reveal data-title="Hustle Portrait Wall" data-location="DFW" data-type="Interior">
+        <span class="ph" data-label="Mural photo 3"><img src="mural-3.jpg" alt="Hand-painted portrait mural with brush lettering on a white interior wall" loading="lazy" decoding="async" onerror="this.hidden=true"></span>
+        <span class="tile__cap"><span class="tile__title">Hustle Portrait Wall</span><span class="tile__meta">DFW · <b>Interior</b></span></span>
+      </button>
+      <button class="tile" type="button" data-reveal data-title="Hallway Cross Series" data-location="DFW" data-type="Residential">
+        <span class="ph" data-label="Mural photo 4"><img src="mural-4.jpg" alt="Red and black cross motifs and a figure silhouette painted along an apartment hallway" loading="lazy" decoding="async" onerror="this.hidden=true"></span>
+        <span class="tile__cap"><span class="tile__title">Hallway Cross Series</span><span class="tile__meta">DFW · <b>Residential</b></span></span>
+      </button>
+      <button class="tile" type="button" data-reveal data-title="Pop Character Accent" data-location="DFW" data-type="Interior">
+        <span class="ph" data-label="Mural photo 5"><img src="mural-5.jpg" alt="Pink cartoon character on a step ladder with flying green dollar bills painted on a kitchen wall" loading="lazy" decoding="async" onerror="this.hidden=true"></span>
+        <span class="tile__cap"><span class="tile__title">Pop Character Accent</span><span class="tile__meta">DFW · <b>Interior</b></span></span>
+      </button>
+      <button class="tile tile--wide" type="button" data-reveal data-title="Studio Collage Wall" data-location="DFW" data-type="Commercial">
+        <span class="ph" data-label="Mural photo 6"><img src="mural-6.jpg" alt="Bold multicolour collage mural on a black studio wall with flowers, drips and a red box logo" loading="lazy" decoding="async" onerror="this.hidden=true"></span>
+        <span class="tile__cap"><span class="tile__title">Studio Collage Wall</span><span class="tile__meta">DFW · <b>Commercial</b></span></span>
+      </button>
+      <button class="tile" type="button" data-reveal data-title="Dining Room Crest" data-location="DFW" data-type="Residential">
+        <span class="ph" data-label="Mural photo 7"><img src="mural-7.jpg" alt="Large black line-work crest painted on a white dining room wall" loading="lazy" decoding="async" onerror="this.hidden=true"></span>
+        <span class="tile__cap"><span class="tile__title">Dining Room Crest</span><span class="tile__meta">DFW · <b>Residential</b></span></span>
+      </button>
+      <button class="tile" type="button" data-reveal data-title="Mural Title 8" data-location="Location" data-type="Type">
+        <span class="ph" data-label="Mural photo 8"><img src="mural-8.jpg" alt="TODO: describe mural 8" loading="lazy" decoding="async" onerror="this.hidden=true"></span>
+        <span class="tile__cap"><span class="tile__title">Mural Title 8</span><span class="tile__meta">Location · <b>Type</b></span></span>
+      </button>
+      <a class="tile tile--cta" href="#book" data-reveal>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="h3 chrome">Your wall<br>could be next.</span>
+        <span class="lead">Send a photo of the space and get a free quote.</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox (native <dialog> + manual focus trap) -->
+<dialog class="lightbox" id="lightbox" aria-label="Mural viewer">
+  <div class="lightbox__bar">
+    <p class="lightbox__count" aria-live="polite"><span id="lb-index">1</span> / <span id="lb-total">8</span></p>
+    <button class="icon-btn" type="button" data-lb="close" aria-label="Close viewer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="lightbox__stage">
+    <button class="icon-btn lightbox__prev" type="button" data-lb="prev" aria-label="Previous mural">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <div class="lightbox__frame"><span class="ph" id="lb-ph" data-label=""><img id="lb-img" alt=""></span></div>
+    <button class="icon-btn lightbox__next" type="button" data-lb="next" aria-label="Next mural">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+  <div class="lightbox__cap"><p class="tile__title" id="lb-title"></p><p class="tile__meta" id="lb-meta"></p></div>
+</dialog>
+
+<!-- ===================== 3. SERVICES ===================== -->
+<section class="section section--raised" id="services" aria-labelledby="services-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow" data-reveal>Services</p>
+      <h2 class="h2 chrome" id="services-title" data-reveal style="--i:1">What Dee paints</h2>
+    </header>
+    <div class="services" data-reveal-group>
+      <article class="card card--feature" data-reveal>
+        <span class="card__num" aria-hidden="true">01</span>
+        <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v8h14v-8"/><path d="M10 21v-5h4v5"/></svg></div>
+        <h3 class="h3">Business &amp; Storefront Murals</h3>
+        <p>Exterior and interior walls that turn your brand into a landmark people stop to photograph.</p>
+      </article>
+      <article class="card" data-reveal>
+        <span class="card__num" aria-hidden="true">02</span>
+        <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><rect x="9" y="13" width="6" height="7"/></svg></div>
+        <h3 class="h3">Interior Feature Walls</h3>
+        <p>One statement wall for a living room, kitchen, office or bedroom, designed around your space.</p>
+      </article>
+      <article class="card" data-reveal>
+        <span class="card__num" aria-hidden="true">03</span>
+        <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11a2.1 2.1 0 0 0-3-3L5 16z"/><path d="M14 7l3 3"/><path d="M4 20h16"/></svg></div>
+        <h3 class="h3">Custom Signage &amp; Lettering</h3>
+        <p>Hand-lettered logos, window art and wall signs with real brush character.</p>
+      </article>
+      <article class="card card--wide" data-reveal>
+        <span class="card__num" aria-hidden="true">04</span>
+        <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5L12 14.5 7.5 16.8l.9-5L4.8 8.3l5-.7z"/><path d="M5 21h14"/></svg></div>
+        <h3 class="h3">Event &amp; Live Painting</h3>
+        <p>Live art at launches, parties and pop-ups, painted in front of your guests.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 4. PROCESS ===================== -->
+<section class="section" id="process" aria-labelledby="process-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow" data-reveal>Process</p>
+      <h2 class="h2 chrome" id="process-title" data-reveal style="--i:1">Blank wall to <span class="brush"><span class="chrome">reveal</span><svg class="brush__svg" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path class="b1" pathLength="1" d="M6 15 C 70 6, 150 20, 294 9"/><path class="b2" pathLength="1" d="M20 20 C 100 14, 180 22, 280 15"/></svg></span></h2>
+    </header>
+    <ol class="steps" data-reveal-group>
+      <li class="step" data-reveal><span class="step__num" aria-hidden="true">01</span><h3 class="h3">Share your idea</h3><p>Send a photo of the wall, rough size, and the vibe you want.</p></li>
+      <li class="step" data-reveal><span class="step__num" aria-hidden="true">02</span><h3 class="h3">Design concept</h3><p>Dee sketches a concept and quote. You sign off before any paint goes up.</p></li>
+      <li class="step" data-reveal><span class="step__num" aria-hidden="true">03</span><h3 class="h3">Dee paints it</h3><p>Hand-painted on site, with your space prepped and protected.</p></li>
+      <li class="step" data-reveal><span class="step__num" aria-hidden="true">04</span><h3 class="h3">Reveal</h3><p>Walk in to a finished wall that's ready for its first photo.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================== 5. ABOUT ===================== -->
+<section class="section section--raised" id="about" aria-labelledby="about-title">
+  <div class="container about">
+    <div class="about__photo" data-reveal>
+      <!-- PLACEHOLDER: dee.jpg (portrait of Dee at work, 4:5) -->
+      <div class="ph" data-label="Photo of Dee"><img src="self.jpg" alt="Dee painting a mural" loading="lazy" decoding="async" onerror="this.hidden=true"></div>
+    </div>
+    <div class="about__copy">
+      <p class="eyebrow" data-reveal>About</p>
+      <h2 class="h2" id="about-title" data-reveal style="--i:1"><span class="chrome">Every wall,</span> <span class="script">by Dee</span></h2>
+      <!-- PLACEHOLDER BIO: replace the highlighted text with Dee's real story -->
+      <p class="lead" data-reveal style="--i:2"><span class="todo">[Bio placeholder]</span> Dee is a Dallas–Fort Worth muralist who paints bold, pop-art and street-style walls for shops, studios and homes.</p>
+      <p data-reveal style="--i:3"><span class="todo">[Edit me]</span> How Dee got started, years painting, the kinds of spaces he loves, and what clients can expect working with him. Two or three short sentences is plenty.</p>
+      <ul class="facts" data-reveal style="--i:4">
+        <li>Hand-painted</li>
+        <li>Commercial &amp; residential</li>
+        <li>Serving all of DFW</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 6. TESTIMONIALS ===================== -->
+<!-- PLACEHOLDERS ONLY. Paste real reviews (with permission) from Facebook/Google. -->
+<section class="section" id="reviews" aria-labelledby="reviews-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow" data-reveal>Client words</p>
+      <h2 class="h2 chrome" id="reviews-title" data-reveal style="--i:1">What clients say</h2>
+    </header>
+    <div class="reviews" data-reveal-group>
+      <figure class="review" data-reveal><span class="badge">Placeholder</span><span class="review__mark" aria-hidden="true">“</span><blockquote><p>Client review goes here – [Business name]</p></blockquote><figcaption>[Client name] · [Business name]</figcaption></figure>
+      <figure class="review" data-reveal><span class="badge">Placeholder</span><span class="review__mark" aria-hidden="true">“</span><blockquote><p>Client review goes here – [Business name]</p></blockquote><figcaption>[Client name] · [Business name]</figcaption></figure>
+      <figure class="review" data-reveal><span class="badge">Placeholder</span><span class="review__mark" aria-hidden="true">“</span><blockquote><p>Client review goes here – [Business name]</p></blockquote><figcaption>[Client name] · [Business name]</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 7. BOOK A MURAL ===================== -->
+<section class="section book" id="book" aria-labelledby="book-title">
+  <svg class="splat" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path d="M100 38c14 0 18 18 30 20s26-10 32 2-10 20-6 32 22 16 16 30-22 6-30 14-4 28-20 30-16-18-28-20-24 12-34 2 6-22-2-32-26-12-22-26 22-10 26-22-6-28 8-32 16 2 30 2z"/><circle cx="176" cy="34" r="7"/><circle cx="22" cy="168" r="8"/><circle cx="150" cy="186" r="5"/></svg>
+  <div class="container book__grid">
+    <div class="book__aside">
+      <p class="eyebrow" data-reveal>Book a mural</p>
+      <h2 class="h2" id="book-title" data-reveal style="--i:1"><span class="chrome">Let's paint</span> <span class="brush"><span class="chrome">your wall</span><svg class="brush__svg" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path class="b1" pathLength="1" d="M6 15 C 70 6, 150 20, 294 9"/><path class="b2" pathLength="1" d="M20 20 C 100 14, 180 22, 280 15"/></svg></span></h2>
+      <p class="lead" data-reveal style="--i:2">Tell Dee about the space. You'll get a reply with next steps and a free quote.</p>
+      <ul class="book__list" data-reveal style="--i:3">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Free quote, no obligation</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Design concept before painting starts</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Businesses and homes across DFW</li>
+      </ul>
+    </div>
+
+    <div class="form-card" data-reveal style="--i:1">
+      <!--
+        FORM BACKEND: this form is front-end only right now.
+        Formspree:      set action="https://formspree.io/f/YOUR_FORM_ID" and keep method="POST".
+                        The submit handler in the <script> below will POST via fetch().
+        Netlify Forms:  add  data-netlify="true" netlify-honeypot="company_website"  to <form>,
+                        set action="/" and deploy on Netlify. Keep the hidden form-name input.
+      -->
+      <form id="book-form" action="" method="POST" enctype="multipart/form-data" novalidate>
+        <input type="hidden" name="form-name" value="book-a-mural">
+        <p class="hp" aria-hidden="true"><label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off"></label></p>
+
+        <div class="form-grid">
+          <div class="field">
+            <input class="field__control" id="f-name" name="name" type="text" autocomplete="name" placeholder=" " required aria-describedby="f-name-err">
+            <label class="field__label" for="f-name">Name</label>
+            <p class="field__error" id="f-name-err" role="alert"></p>
+          </div>
+          <div class="field">
+            <input class="field__control" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder=" " required aria-describedby="f-email-err">
+            <label class="field__label" for="f-email">Email</label>
+            <p class="field__error" id="f-email-err" role="alert"></p>
+          </div>
+          <div class="field">
+            <input class="field__control" id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder=" " required aria-describedby="f-phone-err">
+            <label class="field__label" for="f-phone">Phone</label>
+            <p class="field__error" id="f-phone-err" role="alert"></p>
+          </div>
+          <div class="field">
+            <input class="field__control" id="f-business" name="business" type="text" autocomplete="organization" placeholder=" ">
+            <label class="field__label" for="f-business">Business name <span class="opt">(optional)</span></label>
+          </div>
+          <div class="field">
+            <select class="field__control" id="f-type" name="project_type" required aria-describedby="f-type-err">
+              <option value="">Choose one</option>
+              <option>Business / Storefront</option>
+              <option>Interior</option>
+              <option>Signage</option>
+              <option>Event</option>
+              <option>Other</option>
+            </select>
+            <label class="field__label" for="f-type">Project type</label>
+            <p class="field__error" id="f-type-err" role="alert"></p>
+          </div>
+          <div class="field">
+            <input class="field__control" id="f-size" name="wall_size" type="text" placeholder=" " aria-describedby="f-size-hint">
+            <label class="field__label" for="f-size">Wall size (approx.)</label>
+            <p class="field__hint" id="f-size-hint">e.g. 12 ft × 8 ft, or "one garage door"</p>
+          </div>
+          <div class="field">
+            <input class="field__control" id="f-location" name="location" type="text" autocomplete="address-level2" placeholder=" " required aria-describedby="f-location-err">
+            <label class="field__label" for="f-location">Location in DFW</label>
+            <p class="field__error" id="f-location-err" role="alert"></p>
+          </div>
+          <div class="field">
+            <!-- TODO: adjust budget bands to Dee's real pricing -->
+            <select class="field__control" id="f-budget" name="budget">
+              <option value="">Not sure yet</option>
+              <option>Under $1,000</option>
+              <option>$1,000 – $2,500</option>
+              <option>$2,500 – $5,000</option>
+              <option>$5,000 – $10,000</option>
+              <option>$10,000+</option>
+            </select>
+            <label class="field__label" for="f-budget">Budget range</label>
+          </div>
+          <div class="field span-2">
+            <select class="field__control" id="f-timeline" name="timeline">
+              <option value="">Flexible</option>
+              <option>As soon as possible</option>
+              <option>Within 1 month</option>
+              <option>1 – 3 months</option>
+              <option>3+ months</option>
+            </select>
+            <label class="field__label" for="f-timeline">Ideal timeline</label>
+          </div>
+          <div class="field span-2">
+            <textarea class="field__control" id="f-message" name="message" placeholder=" " rows="5" required aria-describedby="f-message-err"></textarea>
+            <label class="field__label" for="f-message">Tell Dee about your idea</label>
+            <p class="field__error" id="f-message-err" role="alert"></p>
+          </div>
+          <div class="field span-2">
+            <label class="upload" id="upload">
+              <input id="f-photo" name="wall_photo" type="file" accept="image/*" aria-describedby="f-photo-err">
+              <span class="upload__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+              <span class="upload__text"><span id="upload-name">Add a photo of the wall <span class="opt">(optional)</span></span><small>JPG, PNG or HEIC · up to 10 MB</small></span>
+            </label>
+            <p class="field__error" id="f-photo-err" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="form-foot">
+          <button class="btn btn--primary btn--lg btn--block" type="submit"><span class="btn__label">Send my mural request</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <p class="form-note">No spam. Your details only go to Dee.</p>
+        </div>
+      </form>
+
+      <div class="success" id="book-success" tabindex="-1" hidden>
+        <div class="success__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div>
+        <h3 class="h2 chrome">Request sent</h3>
+        <p>Thanks! Dee will look over your wall and get back to you with next steps and a free quote.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 8. FINAL CTA ===================== -->
+<section class="cta-band" aria-labelledby="cta-title">
+  <div class="container">
+    <h2 class="h2 chrome" id="cta-title" data-reveal>Got a blank wall? Let's make it famous.</h2>
+    <p data-reveal style="--i:1">Free quotes for businesses and homes across Dallas–Fort Worth.</p>
+    <a class="btn btn--primary btn--lg" href="#book" data-reveal style="--i:2">Book a Mural</a>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <a class="brand" href="#top" aria-label="InkedByDee Painting, back to top">
+          <span class="ph" data-label="Logo"><img src="logo.png" alt="InkedByDee Painting" width="400" height="174" loading="lazy" onerror="this.hidden=true"></span>
+        </a>
+        <p class="footer__tag">Custom murals and painting for businesses and homes.</p>
+        <p class="footer__area">Serving Dallas–Fort Worth, TX</p>
+      </div>
+      <nav class="footer__nav" aria-label="Footer">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#book">Book</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Follow</h2>
+        <!-- PLACEHOLDERS: Instagram and TikTok URLs are TODO -->
+        <div class="socials">
+          <a href="#" aria-label="Instagram (link coming soon)" data-todo="instagram-url"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 4.8a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.2-9.6a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg></a>
+          <a href="https://www.facebook.com/bryceecj" target="_blank" rel="noopener" aria-label="Dee Paints on Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21.9v-7.7h2.6l.4-3h-3V9.3c0-.9.3-1.5 1.5-1.5h1.6V5.1c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6v7.7C5.6 21.2 2 17 2 12 2 6.5 6.5 2 12 2s10 4.5 10 10c0 5-3.6 9.2-8.5 9.9z"/></svg></a>
+          <a href="#" aria-label="TikTok (link coming soon)" data-todo="tiktok-url"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.3 6.3 0 1 0 5.3 6.2V8.6a7.9 7.9 0 0 0 4.4 1.4V6.7A4.5 4.5 0 0 1 16.6 2z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© <span id="year">2026</span> InkedByDee Painting. All rights reserved.</p>
+      <p>Custom murals · Dallas–Fort Worth, TX</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating "Book" button, mobile only -->
+<a class="btn btn--primary fab" href="#book" id="fab">Book</a>
+
+<div class="cursor" aria-hidden="true"></div><div class="cursor-ring" aria-hidden="true"></div>
+
+<script>
+/* ==========================================================================
+   JS: progressive enhancement only. The page is fully usable without it.
+   ========================================================================== */
+(() => {
+  const doc = document.documentElement;
+  doc.classList.add('js');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+  const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select, textarea, [tabindex]:not([tabindex="-1"])';
+
+  /* Focus trap helper used by the menu and lightbox */
+  function trapFocus(container, e) {
+    if (e.key !== 'Tab') return;
+    const items = $$(FOCUSABLE, container).filter(el => el.offsetParent !== null || el === document.activeElement);
+    if (!items.length) return;
+    const first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+
+  /* ---------- Year ---------- */
+  $('#year').textContent = new Date().getFullYear();
+
+  /* ---------- Header: glass on scroll ---------- */
+  const header = $('.site-header');
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => { header.classList.toggle('is-scrolled', window.scrollY > 24); ticking = false; });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* ---------- Mobile menu ---------- */
+  const burger = $('.burger'), menu = $('#menu');
+  const setMenu = (open) => {
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.classList.toggle('no-scroll', open);
+    if (open) { menu.hidden = false; requestAnimationFrame(() => menu.classList.add('is-open')); $('a', menu).focus(); }
+    else { menu.classList.remove('is-open'); setTimeout(() => { if (!menu.classList.contains('is-open')) menu.hidden = true; }, 300); }
+  };
+  burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', e => {
+    if (burger.getAttribute('aria-expanded') !== 'true') return;
+    if (e.key === 'Escape') { setMenu(false); burger.focus(); }
+    else if (e.key === 'Tab') {
+      // trap within menu + burger (burger sits above the overlay so it can close it)
+      const items = [burger, ...$$(FOCUSABLE, menu)];
+      const i = items.indexOf(document.activeElement);
+      e.preventDefault();
+      const next = e.shiftKey ? (i <= 0 ? items.length - 1 : i - 1) : (i + 1) % items.length;
+      items[next].focus();
+    }
+  });
+  window.matchMedia('(min-width: 960px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+
+  /* ---------- Active nav link ---------- */
+  const navLinks = $$('.nav__links a');
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      navLinks.forEach(a => a.getAttribute('href') === '#' + en.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  ['work', 'services', 'process', 'about', 'book'].forEach(id => { const s = document.getElementById(id); if (s) spy.observe(s); });
+
+  /* ---------- Scroll reveal (fade + 20px rise, staggered) ---------- */
+  $$('[data-reveal-group]').forEach(g => $$('[data-reveal]', g).forEach((el, i) => el.style.setProperty('--i', i % 4)));
+  const revealEls = $$('[data-reveal]');
+  const brushes = $$('.brush');
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealEls.forEach(el => el.classList.add('is-visible'));
+    brushes.forEach(el => el.classList.add('is-painted'));
+  } else {
+    const io = new IntersectionObserver((entries, obs) => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        en.target.classList.add(en.target.classList.contains('brush') ? 'is-painted' : 'is-visible');
+        obs.unobserve(en.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    revealEls.forEach(el => io.observe(el));
+    brushes.forEach(el => io.observe(el));
+  }
+
+  /* ---------- Floating Book button: hide when the form is on screen ---------- */
+  const fab = $('#fab'), book = $('#book'), hero = $('.hero');
+  if ('IntersectionObserver' in window) {
+    let bookVisible = false, heroVisible = true;
+    const update = () => fab.classList.toggle('is-hidden', bookVisible || heroVisible);
+    new IntersectionObserver(([en]) => { bookVisible = en.isIntersecting; update(); }, { threshold: 0.05 }).observe(book);
+    new IntersectionObserver(([en]) => { heroVisible = en.isIntersecting; update(); }, { threshold: 0.5 }).observe(hero);
+  }
+
+  /* ---------- Lightbox ---------- */
+  const lb = $('#lightbox');
+  const tiles = $$('.tile[data-title]');
+  const lbImg = $('#lb-img'), lbPh = $('#lb-ph');
+  let current = 0, opener = null;
+  $('#lb-total').textContent = tiles.length;
+  function show(i) {
+    current = (i + tiles.length) % tiles.length;
+    const t = tiles[current], src = $('img', t);
+    const ok = src && !src.hidden && src.complete && src.naturalWidth > 0;
+    lbPh.classList.toggle('is-empty', !ok);
+    lbPh.dataset.label = $('.ph', t).dataset.label;
+    if (ok) { lbImg.hidden = false; lbImg.src = src.currentSrc || src.src; lbImg.alt = src.alt; }
+    else { lbImg.hidden = true; lbImg.removeAttribute('src'); lbImg.alt = ''; }
+    $('#lb-index').textContent = current + 1;
+    $('#lb-title').textContent = t.dataset.title;
+    $('#lb-meta').textContent = t.dataset.location + ' · ' + t.dataset.type;
+  }
+  function openLb(i) {
+    opener = document.activeElement; show(i);
+    if (typeof lb.showModal === 'function') lb.showModal(); else lb.setAttribute('open', '');
+    document.body.classList.add('no-scroll');
+    $('[data-lb="close"]', lb).focus();
+  }
+  function closeLb() { if (lb.open) lb.close(); }
+  lb.addEventListener('close', () => { document.body.classList.remove('no-scroll'); opener && opener.focus(); });
+  tiles.forEach((t, i) => t.addEventListener('click', () => openLb(i)));
+  lb.addEventListener('click', e => {
+    const a = e.target.closest('[data-lb]');
+    if (a) { a.dataset.lb === 'close' ? closeLb() : show(current + (a.dataset.lb === 'next' ? 1 : -1)); }
+    else if (e.target === lb || e.target.classList.contains('lightbox__stage')) closeLb();
+  });
+  lb.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); show(current + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); show(current - 1); }
+    else if (e.key === 'Escape') { e.preventDefault(); closeLb(); }
+    else trapFocus(lb, e);
+  });
+
+  /* ---------- Booking form: inline validation + success state ---------- */
+  const form = $('#book-form'), success = $('#book-success');
+  const rules = {
+    name:     v => v.trim().length >= 2 || 'Please enter your name.',
+    email:    v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || 'Please enter a valid email, like name@example.com.',
+    phone:    v => v.replace(/\D/g, '').length >= 10 || 'Please enter a phone number with area code.',
+    project_type: v => v !== '' || 'Please choose a project type.',
+    location: v => v.trim().length >= 2 || 'Which DFW city or neighborhood is the wall in?',
+    message:  v => v.trim().length >= 10 || 'A sentence or two about your idea helps Dee quote it.'
+  };
+  const ERR_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 17h.01"/></svg>';
+  function validate(el) {
+    const rule = rules[el.name]; if (!rule) return true;
+    const res = rule(el.value), field = el.closest('.field'), msg = $('.field__error', field);
+    const ok = res === true;
+    field.classList.toggle('has-error', !ok);
+    el.setAttribute('aria-invalid', String(!ok));
+    msg.innerHTML = ok ? '' : ERR_ICON + '<span>' + res + '</span>';
+    return ok;
+  }
+  Object.keys(rules).forEach(name => {
+    const el = form.elements[name];
+    el.addEventListener('blur', () => { if (el.value || el.closest('.field').classList.contains('has-error')) validate(el); });
+    el.addEventListener('input', () => { if (el.closest('.field').classList.contains('has-error')) validate(el); });
+    el.addEventListener('change', () => validate(el));
+  });
+
+  // File upload: name preview, drag state, 10 MB limit
+  const file = $('#f-photo'), upload = $('#upload'), uploadName = $('#upload-name'), fileErr = $('#f-photo-err');
+  const MAX = 10 * 1024 * 1024;
+  function checkFile() {
+    const f = file.files[0], field = upload.closest('.field');
+    let ok = true;
+    if (f && f.size > MAX) { ok = false; fileErr.innerHTML = ERR_ICON + '<span>That photo is over 10 MB. Please pick a smaller one.</span>'; }
+    else if (f && !f.type.startsWith('image/')) { ok = false; fileErr.innerHTML = ERR_ICON + '<span>Please choose an image file.</span>'; }
+    field.classList.toggle('has-error', !ok);
+    file.setAttribute('aria-invalid', String(!ok));
+    uploadName.textContent = f ? f.name : 'Add a photo of the wall (optional)';
+    return ok;
+  }
+  file.addEventListener('change', checkFile);
+  ['dragenter', 'dragover'].forEach(t => upload.addEventListener(t, e => { e.preventDefault(); upload.classList.add('is-drag'); }));
+  ['dragleave', 'drop'].forEach(t => upload.addEventListener(t, () => upload.classList.remove('is-drag')));
+  upload.addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer.files.length) { file.files = e.dataTransfer.files; checkFile(); } });
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const fields = Object.keys(rules).map(n => form.elements[n]);
+    const bad = fields.filter(el => !validate(el));
+    if (!checkFile()) bad.push(file);
+    if (bad.length) { bad[0].focus(); return; }
+    if (form.elements.company_website.value) return; // honeypot: silently drop bots
+
+    const btn = $('button[type="submit"]', form);
+    btn.classList.add('is-loading'); btn.setAttribute('aria-busy', 'true');
+    try {
+      /* ---- CONNECT A BACKEND HERE ----
+         Formspree: set the form's action to https://formspree.io/f/YOUR_FORM_ID, then this sends it:
+         Netlify:   set action="/" + data-netlify="true" on the form; the same fetch works.          */
+      const endpoint = form.getAttribute('action');
+      if (endpoint) {
+        const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error('Network');
+      } else {
+        await new Promise(r => setTimeout(r, 700)); // demo mode: no backend yet
+      }
+      form.hidden = true; success.hidden = false; success.focus();
+    } catch (err) {
+      btn.classList.remove('is-loading'); btn.removeAttribute('aria-busy');
+      alertMsg('Something went wrong sending your request. Please try again, or message Dee on Facebook.');
+    }
+  });
+  function alertMsg(text) {
+    let p = $('.form-status', form);
+    if (!p) { p = document.createElement('p'); p.className = 'form-status field__error'; p.setAttribute('role', 'alert'); p.style.display = 'block'; $('.form-foot', form).prepend(p); }
+    p.textContent = text;
+  }
+
+  /* ---------- Desktop-only flourishes: magnetic CTA + cursor ---------- */
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (fine && !reduceMotion) {
+    $$('.js-magnetic').forEach(btn => {
+      btn.addEventListener('mousemove', e => {
+        const r = btn.getBoundingClientRect();
+        const x = (e.clientX - r.left - r.width / 2) * 0.25, y = (e.clientY - r.top - r.height / 2) * 0.35;
+        btn.style.transform = `translate(${x}px, ${y}px) scale(1.03)`;
+      });
+      btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+    });
+
+    doc.classList.add('has-cursor');
+    const dot = $('.cursor'), ring = $('.cursor-ring');
+    let mx = -100, my = -100, rx = -100, ry = -100;
+    window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; dot.style.transform = `translate(${mx}px, ${my}px)`; }, { passive: true });
+    (function loop() { rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18; ring.style.transform = `translate(${rx}px, ${ry}px)`; requestAnimationFrame(loop); })();
+    document.addEventListener('mouseover', e => ring.classList.toggle('is-hover', !!e.target.closest('a, button, .tile, label, select')));
+  }
+})();
+</script>
+</body>
+</html>
