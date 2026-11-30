@@ -95,7 +95,7 @@
   --font-script: "Kaushan Script", "Brush Script MT", cursive;
   --font-body: "Manrope", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --fs-hero: clamp(3.6rem, 1.2rem + 9.4vw, 7.5rem);   /* ~58px -> 120px */
+  --fs-hero: clamp(4rem, 17.5vw, 7.5rem);   /* 64px on phones -> 120px */
   --fs-h2: clamp(2.6rem, 1.5rem + 4.4vw, 5rem);        /* ~42px -> 80px  */
   --fs-h3: clamp(1.45rem, 1.2rem + 0.9vw, 1.85rem);
   --fs-lead: clamp(1.075rem, 1rem + 0.35vw, 1.25rem);
@@ -108,7 +108,7 @@
   /* Spacing scale (4px base) */
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
   --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
-  --section-y: clamp(80px, 6vw + 48px, 144px);
+  --section-y: clamp(72px, 6vw + 44px, 144px);
   --gutter: clamp(20px, 4vw, 48px);
   --container: 1320px;
 
@@ -183,7 +183,8 @@ body::before {
   letter-spacing: var(--track-display);
 }
 .h2 { font-size: var(--fs-h2); line-height: .98; }
-.h3 { font-size: var(--fs-h3); line-height: 1.1; letter-spacing: .04em; }
+.h3 { font-size: var(--fs-h3);     line-height: 1.3;
+    letter-spacing: 0.06em;}
 
 /* Chrome lettering: metallic silver gradient text */
 .chrome {
@@ -328,22 +329,31 @@ body::before {
 /* Mobile full-screen menu */
 .menu {
   position: fixed; inset: 0; z-index: 45; /* sits under the header so the burger stays clickable */
-  background: rgba(5,5,7,.97);
+  display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-6);
+  padding: calc(var(--header-h) + 28px) var(--gutter) calc(28px + env(safe-area-inset-bottom));
+  background:
+    radial-gradient(80% 50% at 100% 100%, rgba(31,107,255,.28), transparent 70%),
+    radial-gradient(60% 40% at 0% 0%, rgba(31,107,255,.12), transparent 70%),
+    rgba(5,5,7,.98);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  display: flex; flex-direction: column; justify-content: center;
-  padding: calc(var(--header-h) + 24px) var(--gutter) 40px;
-  opacity: 0; visibility: hidden; transition: opacity .3s var(--ease), visibility .3s;
+  opacity: 0; visibility: hidden; transition: opacity .35s var(--ease), visibility .35s;
+  overflow-y: auto;
 }
 .menu.is-open { opacity: 1; visibility: visible; }
-.menu ul { display: grid; gap: 4px; }
-.menu a:not(.btn) {
-  display: block; padding: 8px 0; text-decoration: none;
-  font-family: var(--font-display); font-size: clamp(2.6rem, 12vw, 4rem); line-height: 1.05; text-transform: uppercase;
-  color: var(--chrome-light);
+.menu__list li { border-bottom: 1px solid var(--line); }
+.menu__list a {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 64px; padding: 6px 0; text-decoration: none;
+  font-family: var(--font-display); font-size: clamp(2.3rem, 11vw, 3.4rem); line-height: 1; text-transform: uppercase; letter-spacing: .02em;
 }
-.menu a:not(.btn):hover { color: var(--blue-glow); }
-.menu .btn { margin-top: var(--s-6); align-self: flex-start; }
-.menu__meta { margin-top: var(--s-6); color: var(--muted); font-size: var(--fs-small); }
+.menu__list a span { background: var(--chrome); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.menu__list a svg { width: 26px; height: 26px; color: var(--blue-glow); transition: transform .3s var(--ease); }
+.menu__list a:hover svg, .menu__list a:focus-visible svg { transform: translateX(6px); }
+.js .menu__list li { opacity: 0; transform: translateY(18px); transition: opacity .45s var(--ease), transform .45s var(--ease); transition-delay: calc(var(--i) * 60ms + 80ms); }
+.js .menu.is-open .menu__list li { opacity: 1; transform: none; }
+.menu__foot { display: grid; gap: var(--s-4); }
+.menu__meta { text-align: center; color: var(--muted); font-size: var(--fs-small); }
+.menu__meta .script { font-size: 1.15em; }
 
 @media (min-width: 960px) {
   .nav__links { display: flex; align-items: center; }
@@ -386,7 +396,7 @@ body::before {
 .hero .splat { right: -60px; bottom: 18%; width: clamp(180px, 28vw, 420px); opacity: .18; }
 
 .hero__inner { position: relative; }
-.hero__title { font-size: var(--fs-hero); line-height: .92; max-width: 11ch; }
+.hero__title { font-size: var(--fs-hero); line-height: 1; max-width: 11ch; }
 .hero__title .line { display: block; }
 .hero__title .brush__svg { height: .2em; bottom: -.02em; }
 .hero__sub { margin-top: var(--s-5); max-width: 34ch; font-size: var(--fs-lead); color: var(--text); }
@@ -715,6 +725,122 @@ select.field__control + .field__label { transform: translateY(-11px) scale(.78);
 .js [data-reveal].is-visible { opacity: 1; transform: none; }
 
 /* ==========================================================================
+   16b. PHONE POLISH (≤ 599px): tighter rhythm, 2-up bento, swipeable reviews
+   ========================================================================== */
+.nowrap { white-space: nowrap; }
+@media (max-width: 599px) {
+  :root { --header-h: 64px; --gutter: 20px; }
+  .brand .ph { width: 132px; height: 44px; }
+
+  /* Hero */
+  .hero { padding: calc(var(--header-h) + 72px) 0 36px; }
+  .hero__shade { background:
+      radial-gradient(70% 40% at 0% 75%, rgba(31,107,255,.22), transparent 70%),
+      linear-gradient(180deg, rgba(5,5,7,.7) 0%, rgba(5,5,7,.55) 30%, rgba(5,5,7,.9) 62%, var(--bg) 100%); }
+  .hero .eyebrow { letter-spacing: .16em; font-size: .75rem; }
+  .hero__title .brush__svg { height: .16em; bottom: -.2em; }
+  .hero__sub { margin-top: 18px; font-size: 1.06rem; line-height: 1.55; }
+  .hero__ctas { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 28px; }
+  .hero__ctas .btn { width: 100%; min-height: 56px; }
+  .trust {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 28px;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    font-size: .68rem; letter-spacing: .1em; line-height: 1.35; text-align: center;
+  }
+  .trust li { flex-direction: column; justify-content: center; gap: 8px; padding: 14px 6px; }
+  .trust li + li { border-left: 1px solid var(--line); }
+  .hero .splat { width: 200px; right: -70px; bottom: 30%; }
+
+  /* Section heads */
+  .section-head { margin-bottom: 32px; }
+  .h2 { line-height: 1; }
+
+  /* Gallery: 2-up bento instead of a long single column */
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .tile { aspect-ratio: 3 / 4; border-radius: 6px; }
+  .tile--wide { grid-column: span 2; aspect-ratio: 4 / 3; }
+  .tile--cta { grid-column: span 2; aspect-ratio: auto; min-height: 0; padding: 24px; flex-direction: row; align-items: center; justify-content: space-between; }
+  .tile--cta .h3 { font-size: 1.7rem; order: -1; }
+  .tile--cta .lead { display: none; }
+  .tile--cta .arrow { flex: none; }
+  .tile__cap { padding: 40px 12px 12px; }
+  .tile__title { font-size: 1.02rem; }
+  .tile--wide .tile__title { font-size: 1.3rem; }
+  .tile__meta { font-size: .66rem; letter-spacing: .08em; }
+
+  /* Services: compact icon-left cards, feature card keeps the stage */
+  .services { gap: 12px; }
+  .card { padding: 22px 20px; display: grid; grid-template-columns: 48px 1fr; column-gap: 16px; align-items: start; }
+  .card__icon { width: 48px; height: 48px; margin: 0; grid-row: span 2; }
+  .card__icon svg { width: 24px; height: 24px; }
+  .card .h3 { font-size: 1.3rem; padding-right: 40px; }
+  .card p { margin-top: 6px; font-size: .95rem; line-height: 1.55; }
+  .card__num { top: 22px; right: 20px; font-size: .8rem; }
+  .card--feature { display: block; padding: 28px 22px 26px; min-height: 260px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .card--feature .card__icon { margin-bottom: auto; }
+  .card--feature .h3 { font-size: 2rem; margin-top: 48px; padding-right: 0; }
+  .card:hover { transform: none; }
+
+  /* Process: tighter vertical timeline */
+  .steps { gap: 36px; }
+  .steps::before { left: 27px; }
+  .step { padding-left: 76px; }
+  .step__num { width: 56px; font-size: 3.6rem; top: -8px; }
+  .step .h3 { font-size: 1.4rem; }
+
+  /* About */
+  .about__photo { margin-right: 10px; }
+  .about__photo::before { inset: 10px -10px -10px 10px; }
+  .facts li { padding: 8px 14px; }
+
+  /* Reviews: swipe row with peek */
+  .reviews {
+    grid-auto-flow: column; grid-auto-columns: 84%; gap: 12px;
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter) 6px; scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .reviews::-webkit-scrollbar { display: none; }
+  .review { scroll-snap-align: start; padding: 24px; gap: 16px; }
+
+  /* Booking form */
+  .book__list { margin-top: 20px; gap: 10px; font-size: .95rem; }
+  .form-card { padding: 20px 16px; margin-inline: -4px; }
+  .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; }
+  .form-grid > .field { grid-column: span 2; }
+  .form-grid > .field.m-half { grid-column: span 1; }
+  .field__control { min-height: 56px; font-size: 16px; padding-inline: 14px; }
+  .field__label { left: 15px; }
+  select.field__control { padding-right: 34px; background-position: right 10px center; }
+  .upload { padding: 12px; gap: 12px; }
+  .form-foot .btn { letter-spacing: .06em; }
+
+  /* Final CTA */
+  .cta-band { padding-block: 88px; }
+  .cta-band .h2 { font-size: clamp(2.3rem, 10.6vw, 3.2rem); text-wrap: balance; }
+  .cta-band .h2 .line { text-wrap: balance; }
+  .cta-band .h2 .line { display: block; }
+  .cta-band .btn { width: 100%; }
+
+  /* Footer: brand on top, nav + follow side by side, room for the floating button */
+  .footer { padding-block: 48px calc(104px + env(safe-area-inset-bottom)); }
+  .footer__top { grid-template-columns: 1fr 1fr; gap: 32px 16px; }
+  .footer__top > :first-child { grid-column: span 2; }
+  .footer__nav a { min-height: 40px; }
+  .socials { flex-wrap: wrap; gap: 8px; }
+  .socials a { width: 44px; height: 44px; }
+  .footer__bottom { margin-top: 32px; flex-direction: column; gap: 4px; }
+}
+@media (min-width: 600px) and (max-width: 959px) {
+  .footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
+}
+
+/* Floating "Book a Mural" pill (phones + tablets) */
+.fab { gap: 8px; min-height: 52px; padding: 0 22px; font-size: .82rem; letter-spacing: .08em;
+  border: 1px solid rgba(255,255,255,.18); box-shadow: 0 0 0 6px rgba(31,107,255,.14), 0 14px 34px -8px rgba(31,107,255,.8); }
+.fab svg { width: 18px; height: 18px; }
+
+/* ==========================================================================
    17. REDUCED MOTION: everything non-essential off
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
@@ -757,16 +883,18 @@ select.field__control + .field__label { transform: translateY(-11px) scale(.78);
 <!-- Mobile full-screen menu -->
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
   <nav aria-label="Mobile">
-    <ul>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#process">Process</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#book">Book</a></li>
+    <ul class="menu__list">
+      <li style="--i:0"><a href="#work"><span>Work</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li style="--i:1"><a href="#services"><span>Services</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li style="--i:2"><a href="#process"><span>Process</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li style="--i:3"><a href="#about"><span>About</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li style="--i:4"><a href="#book"><span>Book</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
     </ul>
   </nav>
-  <a class="btn btn--primary btn--lg" href="#book">Book a Mural</a>
-  <p class="menu__meta">Serving Dallas–Fort Worth, TX · Free quotes</p>
+  <div class="menu__foot">
+    <a class="btn btn--primary btn--lg btn--block" href="#book">Book a Mural <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="menu__meta">Serving Dallas–Fort Worth, TX · <span class="script">Free quotes</span></p>
+  </div>
 </div>
 
 <main id="main">
@@ -803,12 +931,16 @@ select.field__control + .field__label { transform: translateY(-11px) scale(.78);
   </svg>
 
   <div class="container hero__inner">
-    <p class="eyebrow" data-reveal>Custom murals · Dallas–Fort Worth</p>
+    <p class="eyebrow" data-reveal>Hand-painted murals · DFW, Texas</p>
     <h1 class="display hero__title" id="hero-title" data-reveal style="--i:1">
       <span class="line chrome">Walls that</span>
-      <span class="line"><span class="brush"><span class="chrome">stop</span><svg class="brush__svg" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path class="b1" pathLength="1" d="M6 15 C 70 6, 150 20, 294 9"/><path class="b2" pathLength="1" d="M20 20 C 100 14, 180 22, 280 15"/></svg></span> <span class="chrome">traffic.</span></span>
+      <span class="line">
+        <span class="brush">
+          <span class="chrome">stop</span>
+        
+        </span> <span class="chrome">traffic.</span></span>
     </h1>
-    <p class="hero__sub" data-reveal style="--i:2">Custom murals for Dallas businesses, storefronts, and homes, hand-painted <span class="script">by Dee.</span></p>
+    <p class="hero__sub" data-reveal style="--i:2">Custom murals for Dallas businesses, storefronts, and homes, <span class="nowrap">hand-painted <span class="script">by Dee.</span></span></p>
     <div class="hero__ctas" data-reveal style="--i:3">
       <a class="btn btn--primary btn--lg js-magnetic" href="#book">Book a Mural
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -1052,7 +1184,7 @@ select.field__control + .field__label { transform: translateY(-11px) scale(.78);
             <label class="field__label" for="f-location">Location in DFW</label>
             <p class="field__error" id="f-location-err" role="alert"></p>
           </div>
-          <div class="field">
+          <div class="field m-half">
             <!-- TODO: adjust budget bands to Dee's real pricing -->
             <select class="field__control" id="f-budget" name="budget">
               <option value="">Not sure yet</option>
@@ -1064,7 +1196,7 @@ select.field__control + .field__label { transform: translateY(-11px) scale(.78);
             </select>
             <label class="field__label" for="f-budget">Budget range</label>
           </div>
-          <div class="field span-2">
+          <div class="field span-2 m-half">
             <select class="field__control" id="f-timeline" name="timeline">
               <option value="">Flexible</option>
               <option>As soon as possible</option>
@@ -1090,7 +1222,7 @@ select.field__control + .field__label { transform: translateY(-11px) scale(.78);
         </div>
 
         <div class="form-foot">
-          <button class="btn btn--primary btn--lg btn--block" type="submit"><span class="btn__label">Send my mural request</span>
+          <button class="btn btn--primary btn--lg btn--block" type="submit"><span class="btn__label">Get my free quote</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           <p class="form-note">No spam. Your details only go to Dee.</p>
         </div>
@@ -1108,7 +1240,7 @@ select.field__control + .field__label { transform: translateY(-11px) scale(.78);
 <!-- ===================== 8. FINAL CTA ===================== -->
 <section class="cta-band" aria-labelledby="cta-title">
   <div class="container">
-    <h2 class="h2 chrome" id="cta-title" data-reveal>Got a blank wall? Let's make it famous.</h2>
+    <h2 class="h2" id="cta-title" data-reveal><span class="line chrome">Got a blank wall?</span> <span class="line chrome">Let's make it famous.</span></h2>
     <p data-reveal style="--i:1">Free quotes for businesses and homes across Dallas–Fort Worth.</p>
     <a class="btn btn--primary btn--lg" href="#book" data-reveal style="--i:2">Book a Mural</a>
   </div>
@@ -1155,7 +1287,7 @@ select.field__control + .field__label { transform: translateY(-11px) scale(.78);
 </footer>
 
 <!-- Floating "Book" button, mobile only -->
-<a class="btn btn--primary fab" href="#book" id="fab">Book</a>
+<a class="btn btn--primary fab" href="#book" id="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20l4-1 11-11a2.1 2.1 0 0 0-3-3L5 16z"/><path d="M14 7l3 3"/></svg>Book a Mural</a>
 
 <div class="cursor" aria-hidden="true"></div><div class="cursor-ring" aria-hidden="true"></div>
 
@@ -1199,7 +1331,7 @@ select.field__control + .field__label { transform: translateY(-11px) scale(.78);
     burger.setAttribute('aria-expanded', String(open));
     burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     document.body.classList.toggle('no-scroll', open);
-    if (open) { menu.hidden = false; requestAnimationFrame(() => menu.classList.add('is-open')); $('a', menu).focus(); }
+    if (open) { menu.hidden = false; requestAnimationFrame(() => { menu.classList.add('is-open'); $('a', menu).focus(); }); }
     else { menu.classList.remove('is-open'); setTimeout(() => { if (!menu.classList.contains('is-open')) menu.hidden = true; }, 300); }
   };
   burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
